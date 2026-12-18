@@ -1,0 +1,361 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #02020d;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+    background:
+        radial-gradient(circle at center,
+        #171044 0%, #08051c 45%, #010109 100%);
+}
+
+.hidden {
+    display: none;
+}
+
+/* MÀN HÌNH MỞ ĐẦU */
+
+.intro-content {
+    animation: appear 2s ease;
+    padding: 20px;
+}
+
+.small-title {
+    letter-spacing: 10px;
+    color: #ffd700;
+    font-size: 16px;
+}
+
+.intro-content h1 {
+    font-size: clamp(35px, 8vw, 75px);
+    letter-spacing: 8px;
+    margin-top: 20px;
+    background: linear-gradient(
+        90deg, #fff, #ffd700, #ff7300, #fff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: glow 2s infinite alternate;
+}
+
+.intro-content h2 {
+    font-size: clamp(75px, 17vw, 150px);
+    color: #ffd700;
+    text-shadow: 0 0 20px gold, 0 0 60px orange;
+}
+
+.intro-text {
+    font-size: 17px;
+    letter-spacing: 3px;
+    margin: 15px 0;
+    color: #ddd;
+}
+
+#countdown {
+    font-size: 25px;
+    color: #ffdf70;
+    margin: 25px;
+    letter-spacing: 5px;
+}
+
+button {
+    padding: 16px 35px;
+    border: 2px solid #ffd700;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #ff7300, #ffd700);
+    color: #240d00;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ffae00;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px gold;
+}
+
+.hint {
+    color: #aaa;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* TRANG CHÍNH */
+
+#mainPage {
+    background:
+        radial-gradient(ellipse at center,
+        #24104d 0%, #0b0621 55%, #010109 100%);
+}
+
+.main-content {
+    padding: 25px;
+    max-width: 900px;
+    animation: appear 2s ease;
+}
+
+.welcome {
+    color: #ffd700;
+    letter-spacing: 8px;
+    font-size: 18px;
+}
+
+.year {
+    font-size: clamp(100px, 22vw, 200px);
+    font-weight: 900;
+    background: linear-gradient(
+        180deg, #fff8b0, #ffd700, #ff8000
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 25px #ffae00);
+    animation: glow 2s infinite alternate;
+}
+
+.greeting {
+    font-size: clamp(25px, 5vw, 48px);
+    color: #fff4b0;
+    text-shadow: 0 0 20px gold;
+    letter-spacing: 3px;
+}
+
+.line {
+    width: 180px;
+    height: 3px;
+    background: gold;
+    margin: 25px auto;
+    box-shadow: 0 0 15px gold;
+}
+
+.wish {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: clamp(15px, 3vw, 20px);
+    color: #f5e9ff;
+}
+
+.slogan {
+    color: #ffd700;
+    margin: 30px 0;
+    letter-spacing: 3px;
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 10px gold);
+    }
+    to {
+        filter: drop-shadow(0 0 35px orange);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media(max-width: 600px) {
+    .welcome {
+        letter-spacing: 4px;
+        font-size: 13px;
+    }
+
+    .greeting {
+        letter-spacing: 1px;
+    }
+
+    .wish {
+        font-size: 15px;
+    }
+}
+/* HIỆU ỨNG LỜI CHÚC HIỆN DẦN */
+.wish {
+    opacity: 0;
+    transition: opacity 1s ease;
+    white-space: normal;
+}
+
+.wish.show {
+    opacity: 1;
+}
+
+.wish::after {
+    content: "|";
+    color: #ffd700;
+    animation: cursorBlink 0.7s infinite;
+}
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* HIỆU ỨNG ÁNH SÁNG CHỮ */
+.greeting {
+    animation: textGlow 2s infinite alternate;
+}
+
+@keyframes textGlow {
+    from {
+        text-shadow: 0 0 10px gold;
+    }
+    to {
+        text-shadow: 0 0 30px orange, 0 0 50px gold;
+    }
+}
+
+/* KHUNG LỜI CA Ở KHOẢNG TRỐNG BÊN PHẢI */
+#lyricsPanel {
+    position: fixed;
+    z-index: 4;
+    right: 5.5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(34vw, 570px);
+    min-height: 230px;
+    padding: 30px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(35, 18, 75, 0.72), rgba(8, 5, 28, 0.58));
+    box-shadow: 0 0 28px rgba(255, 190, 0, 0.12), inset 0 0 25px rgba(255, 215, 0, 0.05);
+    backdrop-filter: blur(5px);
+}
+
+.lyrics-heading {
+    color: #ffd700;
+    font-size: clamp(16px, 1.5vw, 23px);
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 28px;
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.7);
+}
+
+.lyrics-line {
+    color: #fff4c2;
+    font-size: clamp(20px, 2vw, 31px);
+    line-height: 1.65;
+    font-weight: 600;
+    text-shadow: 0 0 16px rgba(255, 215, 0, 0.35);
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.lyrics-line.changing {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.lyrics-note {
+    margin-top: 22px;
+    color: #c9bce8;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 900px) {
+    #lyricsPanel {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: min(90%, 620px);
+        min-height: 170px;
+        margin: 18px auto 28px;
+        padding: 20px;
+    }
+
+    .lyrics-heading {
+        margin-bottom: 12px;
+    }
+
+    .lyrics-line {
+        min-height: 75px;
+    }
+
+    .lyrics-note {
+        margin-top: 10px;
+    }
+
+    #mainPage {
+        overflow-y: auto;
+        align-items: flex-start;
+        padding: 24px 0;
+    }
+}
+
+
+/* THAY KHUNG LỜI CA BẰNG ẢNH CHÚC TẾT */
+#tetImagePanel {
+    position: fixed;
+    z-index: 4;
+    right: 2.5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(43vw, 700px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+#tetImagePanel img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px rgba(255, 190, 0, 0.28));
+}
+
+@media (max-width: 900px) {
+    #tetImagePanel {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: min(92vw, 650px);
+        margin: 18px auto 25px;
+    }
+}

@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="fireworks"></canvas>
+
+    <!-- MÀN HÌNH MỞ ĐẦU -->
+    <section id="intro" class="screen">
+        <div class="intro-content">
+            <p class="small-title">WELCOME TO</p>
+            <h1>NEW YEAR</h1>
+            <h2>2027</h2>
+            <p class="intro-text">Một năm mới – Một khởi đầu mới</p>
+
+            <div id="countdown">00 : 00 : 00</div>
+
+            <button id="startBtn">🎆 BẮT ĐẦU 🎆</button>
+            <p class="hint">Nhấn nút để bước vào năm mới</p>
+        </div>
+    </section>
+
+    <!-- TRANG CHÍNH -->
+    <section id="mainPage" class="screen hidden">
+        <div class="main-content">
+            <p class="welcome">✦ HAPPY NEW YEAR ✦</p>
+
+            <h1 class="year">2027</h1>
+
+            <h2 class="greeting">
+                CHÚC MỪNG NĂM MỚI
+            </h2>
+
+            <div class="line"></div>
+
+            <p class="wish">
+                Chúc mọi người một năm mới an khang thịnh vượng,
+                vạn sự như ý, sức khỏe dồi dào,
+                hạnh phúc và thành công.
+            </p>
+
+            <h3 class="slogan">
+                ✨ NEW YEAR – NEW DREAMS ✨
+            </h3>
+
+            <button id="fireBtn">🎇 BẮN PHÁO HOA</button>
+        </div>
+
+        <!-- ẢNH CHÚC TẾT 2027 -->
+        <aside id="tetImagePanel">
+            <img src="tet-2027.png" alt="Chúc mừng năm mới Tết 2027">
+        </aside>
+    </section>
+
+    <!-- NHẠC NỀN -->
+    <audio id="bgMusic" loop autoplay preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="java.js"></script>
+</body>
+</html>
